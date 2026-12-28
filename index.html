@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>FIL D'OR — Atelier de Couture Sur-Mesure (Homme, Femme, Enfant)</title>
+  <meta name="description" content="FIL D'OR est l'application installable (mobile & ordinateur) pour couturières et ateliers : gestion des clientes Homme, Femme, Enfant, mesures versionnées, commandes, paiements FCFA, rappels WhatsApp, catalogue et espace cliente." />
+  <meta name="theme-color" content="#1E1B18" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="FIL D'OR" />
+  <meta property="og:title" content="FIL D'OR — Atelier de Couture" />
+  <meta property="og:description" content="Gérez votre atelier Homme, Femme & Enfant depuis votre téléphone ou ordinateur, même hors-ligne." />
+  <meta property="og:image" content="./images/hero.jpg" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Navigation principale">
+      <div class="sidebar-brand" data-nav="home" role="button" tabindex="0">
+        <img src="./icons/icon-192.png" alt="Logo FIL D'OR" class="brand-logo" />
+        <div>
+          <div class="brand-wordmark">FIL D'OR</div>
+          <div class="brand-tagline">Atelier Sur-Mesure</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+
+      <div class="sidebar-footer">
+        <button class="btn btn-primary btn-block" id="btn-sidebar-new-order">
+          <span class="btn-icon" data-icon="plus"></span>
+          Nouvelle commande
+        </button>
+        <button class="install-card" id="btn-install-sidebar" type="button">
+          <span class="install-card-icon" data-icon="download"></span>
+          <span>
+            <strong>Installer FIL D'OR</strong>
+            <small>Téléphone &amp; ordinateur</small>
+          </span>
+        </button>
+        <div class="offline-chip" id="status-chip-sidebar">
+          <span class="status-dot"></span>
+          <span class="status-text">Prêt hors-ligne</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <!-- Mobile / Tablet Sticky Header -->
+      <header class="topbar">
+        <div class="topbar-left" data-nav="home" role="button" tabindex="0">
+          <img src="./icons/icon-192.png" alt="FIL D'OR" class="topbar-logo" />
+          <div class="topbar-brand-wrap">
+            <span class="topbar-wordmark">FIL D'OR</span>
+            <span class="topbar-subtitle" id="topbar-page-title">Accueil</span>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btn-privacy-toggle" type="button" title="Masquer / afficher les montants" aria-label="Masquer ou afficher les montants"></button>
+          <button class="icon-btn" id="btn-install-topbar" type="button" title="Installer l'application FIL D'OR" aria-label="Installer FIL D'OR"></button>
+          <button class="icon-btn" id="btn-topbar-settings" data-nav="settings" type="button" title="Paramètres de l'atelier" aria-label="Paramètres"></button>
+        </div>
+      </header>
+
+      <!-- Active View Root -->
+      <main id="app-main" class="main-content" tabindex="-1"></main>
+
+      <!-- Mobile Bottom Navigation -->
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Navigation mobile"></nav>
+    </div>
+  </div>
+
+  <!-- Modal Host -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-dialog" id="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Titre</h2>
+        <button class="icon-btn" id="modal-close" type="button" aria-label="Fermer"></button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Toast Host -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Printable Receipt Area -->
+  <section id="print-receipt" class="print-only" aria-hidden="true"></section>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
