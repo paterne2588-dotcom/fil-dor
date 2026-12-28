@@ -1,9 +1,9 @@
-const CACHE_NAME = 'fil-dor-pwa-v3';
+const CACHE_NAME = 'fil-dor-pwa-v4';
 const APP_ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/styles.css',
+  './css/styles.css?v=4',
   './js/icons.js',
   './js/store.js',
   './js/views.js',
@@ -42,27 +42,35 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) {
-        fetch(event.request)
-          .then((res) => {
-            if (res && res.ok) {
-              caches.open(CACHE_NAME).then((cache) => cache.put(event.request, res.clone()));
-            }
-          })
-          .catch(() => {});
-        return cached;
-      }
-      return fetch(event.request)
-        .then((res) => {
+
+  const isMedia = /\.(jpg|jpeg|png|webp|svg|ico)$/i.test(url.pathname);
+  if (isMedia) {
+    // Cache-first for heavy static photos & icons
+    event.respondWith(
+      caches.match(event.request).then((cached) => {
+        if (cached) return cached;
+        return fetch(event.request).then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
             caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return res;
-        })
-        .catch(() => caches.match('./index.html'));
-    })
+        });
+      })
+    );
+    return;
+  }
+
+  // Network-first for HTML, CSS, JS and manifest so updates appear immediately while remaining offline-safe
+  event.respondWith(
+    fetch(event.request)
+      .then((res) => {
+        if (res && res.ok) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+        }
+        return res;
+      })
+      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
   );
 });
