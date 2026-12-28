@@ -419,6 +419,13 @@ a {
   background: var(--terracotta-tint);
 }
 
+@media (min-width: 1024px) {
+  .topbar,
+  .bottom-nav {
+    display: none;
+  }
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -1850,7 +1857,7 @@ a {
 /* Toasts */
 .toast-container {
   position: fixed;
-  bottom: calc(var(--bottom-nav-h) + 16px);
+  bottom: calc(var(--bottom-nav-h) + 18px + env(safe-area-inset-bottom));
   left: 50%;
   transform: translateX(-50%);
   z-index: 200;
